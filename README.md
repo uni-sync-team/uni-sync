@@ -204,4 +204,5 @@ docker compose logs -f app
 
 ## Team
 
-**Uni-Sync Team**
+**Uni-Sync-Team**
+
