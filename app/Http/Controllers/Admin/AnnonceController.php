@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
-/** "Annonces" = the Publication model. */
+/** 'Annonces' = the Publication model. */
 class AnnonceController extends BaseAdminController
 {
     private const MAX_CONTENT = 5000;
