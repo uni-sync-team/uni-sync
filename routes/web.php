@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\SeanceController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Enseignant\EnseignantController as ProfController;
 use App\Http\Controllers\Etudiant\EtudiantController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
@@ -73,6 +74,21 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::resource('notifications', NotificationController::class)
             ->only(['index', 'create', 'store', 'destroy'])->parameters(['notifications' => 'notification']);
         Route::get('historique', [HistoriqueController::class, 'index'])->name('historique.index');
+    });
+
+    // Enseignant routes (role name in the database is 'prof')
+    Route::middleware('role:prof')->prefix('enseignant')->name('enseignant.')->group(function () {
+        Route::get('/', [ProfController::class, 'dashboard'])->name('dashboard');
+        Route::get('/modules', [ProfController::class, 'modules'])->name('modules');
+        Route::get('/seances', [ProfController::class, 'seances'])->name('seances');
+        Route::get('/notes', [ProfController::class, 'notes'])->name('notes');
+        Route::get('/notes/examens/{examen}', [ProfController::class, 'feuille'])->name('notes.feuille');
+        Route::post('/notes/examens/{examen}', [ProfController::class, 'saveFeuille'])->name('notes.feuille.save');
+        Route::get('/reclamations', [ProfController::class, 'reclamations'])->name('reclamations');
+        Route::get('/annonces', [ProfController::class, 'annonces'])->name('annonces');
+        Route::get('/notifications', [ProfController::class, 'notifications'])->name('notifications');
+        Route::put('/notifications/read-all', [ProfController::class, 'markAllNotificationsRead'])->name('notifications.markAllRead');
+        Route::put('/notifications/{notification}/read', [ProfController::class, 'markNotificationRead'])->name('notifications.markRead');
     });
 
     // Etudiant routes

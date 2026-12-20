@@ -40,7 +40,7 @@ class LoginController extends Controller
         return match ($role) {
             'admin'     => redirect()->intended(route('admin.dashboard')),
             'etudiant'  => redirect()->intended(route('etudiant.dashboard')),
-            'prof'      => redirect()->intended(route('home')), // TODO: prof dashboard
+            'prof'      => redirect()->intended(route('enseignant.dashboard')),
             default     => redirect()->intended(route('home')),
         };
     }
