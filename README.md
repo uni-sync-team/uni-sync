@@ -187,9 +187,6 @@ docker compose logs -f app
 - [x] Administration dashboard
 - [x] Student dashboard
 - [x] Teacher dashboard
-- [ ] Teacher-side decision on grade claims
-- [ ] CSV / PDF export of grade sheets and timetables
-- [ ] Student enrolment self-service
 
 ---
 
