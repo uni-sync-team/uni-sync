@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('historique_actions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('utilisateurs')->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->string('action', 255);
             $table->timestamp('date_action')->useCurrent();
             $table->timestamps();
@@ -20,5 +20,9 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('historique_actions');
+
+        Schema::table('historique_actions', function (Blueprint $table) {
+            $table->dropForeign(['user_id']);
+        });
     }
 };

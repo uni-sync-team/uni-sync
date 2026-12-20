@@ -1,13 +1,13 @@
-@extends('layouts.app')
+@extends(‘layouts.app’)
 
-@section('title', 'Accès refusé – UniSync')
+@section(‘title’, ‘Accès refusé – UniSync’)
 
-@section('content')
+@section(‘content’)
   <main class="login-page" id="principal">
     <div class="form-card">
       <h1>Accès refusé</h1>
       <p class="aide">Votre rôle ne vous permet pas d’ouvrir cette page.</p>
-      <a class="btn" href="{{ route('space') }}">Retour à mon space</a>
+      <a class="btn" href="{{ route(‘home’) }}">Retour à l’accueil</a>
     </div>
   </main>
 @endsection

@@ -28,7 +28,11 @@
         </ul>
         <div class="navbtns">
           <a class="btn line small" href="#contact">Contact</a>
-          <a class="btn sage small" href="{{ route('login') }}">Se connecter</a>
+          @guest
+            <a class="btn sage small" href="{{ route('login') }}">Se connecter</a>
+          @else
+            <a class="btn sage small" href="{{ route('home') }}">Mon space</a>
+          @endguest
         </div>
       </nav>
 
@@ -37,7 +41,11 @@
           <h1>Bienvenue sur votre plateforme web universitaire.</h1>
           <p>Un seul space pour l'ensemble de votre communauté universitaire.</p>
           <div class="actions">
-            <a class="btn sage" href="{{ route('login') }}">Se connecter</a>
+            @guest
+              <a class="btn sage" href="{{ route('login') }}">Se connecter</a>
+            @else
+              <a class="btn sage" href="{{ route('home') }}">Mon space</a>
+            @endguest
             <a class="btn line" href="#departements">Nos départements</a>
           </div>
         </div>
@@ -160,10 +168,16 @@
     <section class="cta" id="connexion">
       <div class="wrap">
         <div>
-          <h2>Accédez à votre space.</h2>
-          <p>Connectez-vous avec votre login et votre mot de passe. Votre space s’ouvre selon votre rôle.</p>
+          @guest
+            <h2>Accédez à votre space.</h2>
+            <p>Connectez-vous avec votre login et votre mot de passe. Votre space s’ouvre selon votre rôle.</p>
+            <a class="btn" href="{{ route('login') }}">Se connecter</a>
+          @else
+            <h2>Bienvenue !</h2>
+            <p>Vous êtes connecté en tant que <strong>{{ auth()->user()->login }}</strong> ({{ auth()->user()->primaryRole() }}).</p>
+            <a class="btn" href="{{ route('home') }}">Mon space</a>
+          @endguest
         </div>
-        <a class="btn" href="{{ route('login') }}">Se connecter</a>
       </div>
     </section>
   </main>
