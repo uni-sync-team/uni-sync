@@ -193,7 +193,7 @@ docker compose logs -f app
 ## Contributing
 
 1. Create a branch: `git checkout -b feature/my-feature`
-2. Make your changes and add tests
+2. Make your changes and add test
 3. Run the test suite (see above)
 4. Open a pull request against `main` (the CI runs the tests)
 
