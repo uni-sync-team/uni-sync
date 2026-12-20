@@ -40,9 +40,7 @@ class EnseignantController extends Controller
 
     private ?Enseignant $enseignant = null;
 
-    /* ------------------------------------------------------------------
-     | Helpers
-     * ------------------------------------------------------------------ */
+    // NOTE: Helpers
 
     private function currentEnseignant(): Enseignant
     {
@@ -87,10 +85,8 @@ class EnseignantController extends Controller
         ]));
     }
 
-    /* ------------------------------------------------------------------
-     | Pages
-     * ------------------------------------------------------------------ */
 
+    // NOTE: Pages
     public function dashboard(): View
     {
         $ens       = $this->currentEnseignant();
