@@ -28,10 +28,6 @@ class User extends Authenticatable
         ];
     }
 
-    /* ------------------------------------------------------------------
-     | Relations
-     * ------------------------------------------------------------------ */
-
     /** Replaces roles($idUser): $user->roles->pluck('nom') gives ['prof'] */
     public function roles(): BelongsToMany
     {
@@ -65,10 +61,6 @@ class User extends Authenticatable
         return $this->notifications()->where('lu', false)->count();
     }
 
-    /* ------------------------------------------------------------------
-     | Roles
-     * ------------------------------------------------------------------ */
-
     public function hasRole(string $role): bool
     {
         return $this->roles->contains('nom', $role);
@@ -87,9 +79,7 @@ class User extends Authenticatable
         return null;
     }
 
-    /* ------------------------------------------------------------------
-     | Scopes
-     * ------------------------------------------------------------------ */
+
 
     /**
      * Replaces findAll($q): User::search($q)->with('roles')->orderBy('login')->limit(100)->get()
@@ -105,9 +95,7 @@ class User extends Authenticatable
         });
     }
 
-    /* ------------------------------------------------------------------
-     | Admin management
-     * ------------------------------------------------------------------ */
+   
 
     /**
      * Replaces create($login, $email, $password, $role): account + its single role.

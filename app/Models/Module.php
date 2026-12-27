@@ -12,7 +12,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Module extends Model
 {
     protected $fillable = ['semestre_id', 'code', 'intitule', 'volume_horaire', 'coefficient'];
-
     protected $casts = [
         'volume_horaire' => 'integer',
         'coefficient'    => 'float',

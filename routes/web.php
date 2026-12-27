@@ -145,8 +145,6 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::post('reclamations/{reclamation}/rejeter', [ReclamationController::class, 'rejeter'])->name('reclamations.rejeter');
 
         // // Notifications (send / list / delete) and the read-only audit log
-        // Route::resource('notifications', NotificationController::class)
-        //     ->only(['index', 'create', 'store', 'destroy'])->parameters(['notifications' => 'notification']);
         Route::get('historique', [HistoriqueController::class, 'index'])->name('historique.index');
         Route::get('notifications', [ NotificationController::class, 'index'])->name('notifications.index');
         Route::get('notifications/nouveau', [ NotificationController::class, 'create'])->name('notifications.create');
