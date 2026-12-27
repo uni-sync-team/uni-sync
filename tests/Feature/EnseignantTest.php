@@ -32,17 +32,17 @@ beforeEach(function () {
 });
 
 it('keeps guests and other roles out of the teacher area', function () {
-    $this->get('/enseignant')->assertRedirect('/login');
-    $this->actingAs($this->student)->get('/enseignant')->assertForbidden();
-    $this->actingAs($this->admin)->get('/enseignant')->assertForbidden();
-    $this->actingAs($this->prof)->get('/admin')->assertForbidden();
-    $this->actingAs($this->prof)->get('/etudiant')->assertForbidden();
+    $this->get('/enseignant/dashboard')->assertRedirect('/login');
+    $this->actingAs($this->student)->get('/enseignant/dashboard')->assertForbidden();
+    $this->actingAs($this->admin)->get('/enseignant/dashboard')->assertForbidden();
+    $this->actingAs($this->prof)->get('/admin/dashboard')->assertForbidden();
+    $this->actingAs($this->prof)->get('/etudiant/dashboard')->assertForbidden();
 });
 
 it('renders every teacher page', function (string $uri) {
     $this->actingAs($this->prof)->get($uri)->assertOk();
 })->with([
-    '/enseignant', '/enseignant/modules', '/enseignant/seances', '/enseignant/notes',
+    '/enseignant/dashboard', '/enseignant/modules', '/enseignant/seances', '/enseignant/notes',
     '/enseignant/reclamations', '/enseignant/reclamations?statut=EN_ATTENTE',
     '/enseignant/annonces', '/enseignant/notifications',
 ]);
@@ -114,5 +114,5 @@ it('marks teacher notifications as read, only his own', function () {
 it('forbids a prof account that has no teacher profile', function () {
     $u = User::createWithRole('prof.sans.profil', 'sp@test.com', 'secret123', 'prof');
     $u->update(['actif' => true]);   // new accounts start inactive
-    $this->actingAs($u)->get('/enseignant')->assertForbidden();
+    $this->actingAs($u)->get('/enseignant/dashboard')->assertForbidden();
 });

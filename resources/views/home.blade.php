@@ -44,7 +44,7 @@
             @guest
               <a class="btn sage" href="{{ route('login') }}">Se connecter</a>
             @else
-              <a class="btn sage" href="{{ route('home') }}">Mon space</a>
+              <a class="btn sage" href="{{ route('dashboard') }}">Mon space</a>
             @endguest
             <a class="btn line" href="#departements">Nos départements</a>
           </div>
@@ -175,7 +175,7 @@
           @else
             <h2>Bienvenue !</h2>
             <p>Vous êtes connecté en tant que <strong>{{ auth()->user()->login }}</strong> ({{ auth()->user()->primaryRole() }}).</p>
-            <a class="btn" href="{{ route('home') }}">Mon space</a>
+            <a class="btn" href="{{ route('dashboard') }}">Mon space</a>
           @endguest
         </div>
       </div>

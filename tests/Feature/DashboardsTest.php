@@ -37,9 +37,9 @@ beforeEach(function () {
 /* ------------------------------------------------------------ access */
 
 it('keeps guests and other roles out of the admin area', function () {
-    $this->get('/admin')->assertRedirect('/login');
-    $this->actingAs($this->student)->get('/admin')->assertForbidden();
-    $this->actingAs($this->admin)->get('/etudiant')->assertForbidden();
+    $this->get('/admin/dashboard')->assertRedirect('/login');
+    $this->actingAs($this->student)->get('/admin/dashboard')->assertForbidden();
+    $this->actingAs($this->admin)->get('/etudiant/dashboard')->assertForbidden();
 });
 
 /* ------------------------------------------------------------ pages render */
@@ -47,7 +47,7 @@ it('keeps guests and other roles out of the admin area', function () {
 it('renders every admin list and form page', function (string $uri) {
     $this->actingAs($this->admin)->get($uri)->assertOk();
 })->with([
-    '/admin', '/admin/utilisateurs', '/admin/utilisateurs/nouveau',
+    '/admin/dashboard', '/admin/utilisateurs', '/admin/utilisateurs/nouveau',
     '/admin/etudiants', '/admin/etudiants/nouveau',
     '/admin/enseignants', '/admin/enseignants/nouveau',
     '/admin/departements', '/admin/departements/nouveau',
@@ -86,7 +86,7 @@ it('renders the edit pages of existing records', function () {
 
 it('renders every student page', function (string $uri) {
     $this->actingAs($this->student)->get($uri)->assertOk();
-})->with(['/etudiant', '/etudiant/notes', '/etudiant/resultats', '/etudiant/reclamations', '/etudiant/reclamations/nouvelle']);
+})->with(['/etudiant/dashboard', '/etudiant/notes', '/etudiant/resultats', '/etudiant/reclamations', '/etudiant/reclamations/nouvelle']);
 
 /* ------------------------------------------------------------ simple CRUD */
 
