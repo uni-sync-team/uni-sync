@@ -24,6 +24,16 @@ use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('/dashboard', function () {
+    return match (auth()->user()->primaryRole()) {
+        'admin'    => redirect()->route('admin.dashboard'),
+        'prof'     => redirect()->route('enseignant.dashboard'),
+        'etudiant' => redirect()->route('etudiant.dashboard'),
+        default    => abort(403),
+    };
+})->middleware(['auth', 'active'])->name('dashboard');
+
 // Only for visitors who are not logged in (a logged-in user is sent away from /login)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])->name('login');
@@ -37,27 +47,8 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     // Admin routes
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
-        Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
 
-        // CRUD screens: /admin/<section>, /nouveau, /{id}/modifier (verbs set in AppServiceProvider)
-        // $crud = ['index', 'create', 'store', 'edit', 'update'];
-
-        // Route::resource('utilisateurs', UserController::class)->only($crud)->parameters(['utilisateurs' => 'utilisateur']);
-        // Route::resource('etudiants', StudentController::class)->only($crud)->parameters(['etudiants' => 'etudiant']);
-        // Route::resource('enseignants', EnseignantController::class)->only($crud)->parameters(['enseignants' => 'enseignant']);
-        // Route::resource('departements', DepartementController::class)->only($crud)->parameters(['departements' => 'departement']);
-        // Route::resource('salles', SalleController::class)->only($crud)->parameters(['salles' => 'salle']);
-        // Route::resource('annees', AnneeController::class)->only($crud)->parameters(['annees' => 'annee']);
-        // Route::resource('filieres', FiliereController::class)->only($crud)->parameters(['filieres' => 'filiere']);
-        // Route::resource('formations', FormationController::class)->only($crud)->parameters(['formations' => 'formation']);
-        // Route::post('formations/{formation}/semestres', [FormationController::class, 'storeSemestre'])->name('formations.semestres.store');
-
-        // Route::resource('seances', SeanceController::class)->only([...$crud, 'destroy'])->parameters(['seances' => 'seance']);
-        // Route::resource('examens', ExamenController::class)->only([...$crud, 'destroy'])->parameters(['examens' => 'examen']);
-        // Route::resource('annonces', AnnonceController::class)->only([...$crud, 'destroy'])->parameters(['annonces' => 'annonce']);
-
-
-        // Paste these inside your existing route group (replaces the $crud block).
+        Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
 
         // Utilisateurs
         Route::get('utilisateurs', [UserController::class, 'index'])->name('utilisateurs.index');
@@ -166,7 +157,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     // Enseignant routes (role name in the database is 'prof')
     Route::middleware('role:prof')->prefix('enseignant')->name('enseignant.')->group(function () {
-        Route::get('/', [ProfController::class, 'dashboard'])->name('dashboard');
+        Route::get('/dashboard', [ProfController::class, 'dashboard'])->name('dashboard');
         Route::get('/modules', [ProfController::class, 'modules'])->name('modules');
         Route::get('/seances', [ProfController::class, 'seances'])->name('seances');
         Route::get('/notes', [ProfController::class, 'notes'])->name('notes');
@@ -181,7 +172,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     // Etudiant routes
     Route::middleware('role:etudiant')->prefix('etudiant')->name('etudiant.')->group(function () {
-        Route::get('/', [EtudiantController::class, 'dashboard'])->name('dashboard');
+        Route::get('/dashboard', [EtudiantController::class, 'dashboard'])->name('dashboard');
         Route::get('/notes', [EtudiantController::class, 'notes'])->name('notes');
         Route::get('/resultats', [EtudiantController::class, 'resultats'])->name('resultats');
         Route::get('/reclamations', [EtudiantController::class, 'reclamations'])->name('reclamations');

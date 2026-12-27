@@ -31,7 +31,7 @@
           @guest
             <a class="btn sage small" href="{{ route('login') }}">Se connecter</a>
           @else
-            <a class="btn sage small" href="{{ route('home') }}">Mon space</a>
+            <a class="btn sage small" href="{{ route('dashboard') }}">Mon space</a>
           @endguest
         </div>
       </nav>
